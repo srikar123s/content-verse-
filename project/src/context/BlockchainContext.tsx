@@ -37,7 +37,7 @@ const PINATA_SECRET_KEY = "89fa1c0aae924368140e48f4888466b1d73efc13732df21d72244
 
 interface BlockchainContextType {
   account: string | null;
-  connectWallet: () => Promise<void>;
+  connectWallet: () => Promise<boolean>;
   uploadToIPFS: (file: File) => Promise<string>;
   registerContent: (hash: string, title: string, description: string, category: string, price: string) => Promise<void>;
   verifyContent: (hash: string) => Promise<any>;
@@ -56,12 +56,12 @@ export const BlockchainProvider: React.FC<{ children: ReactNode }> = ({ children
   const [contract, setContract] = useState<ethers.Contract | null>(null);
 
   // Connect to MetaMask wallet
-  const connectWallet = useCallback(async () => {
+  const connectWallet = useCallback(async (): Promise<boolean> => {
     const { ethereum } = window as unknown as { ethereum?: MetaMaskEthereumProvider };
 
     if (!ethereum || !ethereum.request) {
       toast.error('MetaMask is not installed. Please install MetaMask.');
-      return;
+      return false;
     }
 
     try {
@@ -74,11 +74,17 @@ export const BlockchainProvider: React.FC<{ children: ReactNode }> = ({ children
       setContract(contentContract);
 
       ethereum.on?.('accountsChanged', (newAccounts: string[]) => {
-        setAccount(newAccounts[0] || null);
+        const nextAccount = newAccounts[0] || null;
+        setAccount(nextAccount);
+        if (!nextAccount) {
+          setContract(null);
+        }
       });
+      return true;
     } catch (error) {
       console.error('Error connecting to MetaMask:', error);
       toast.error('Failed to connect to MetaMask.');
+      return false;
     }
   }, []);
 

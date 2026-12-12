@@ -11,8 +11,10 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onConnect }) => {
 
   const handleConnect = async () => {
     try {
-      await connectWallet();
-      onConnect();
+      const connected = await connectWallet();
+      if (connected) {
+        onConnect();
+      }
     } catch (error) {
       console.error("Failed to connect wallet:", error);
     }
