@@ -1,0 +1,21 @@
+unit: wallet-connection
+bindings:
+  - type: di-registration
+    name: "BlockchainProvider"
+    source_loc: "project/src/App.tsx:19"
+    target: "App root"
+    must_appear_in_target: true
+    notes: "Provides account and blockchain actions to descendants."
+  - type: route-declaration
+    name: "/"
+    source_loc: "project/src/App.tsx:26"
+    target: "BrowserRouter route"
+    must_appear_in_target: true
+    notes: "Conditionally renders wallet connection or content navigation."
+runtime_config:
+  - key: "window.ethereum"
+    source_loc: "project/src/context/BlockchainContext.tsx:60"
+    source: code
+    default_value: "undefined"
+    must_appear_in_target: true
+    notes: "Injected MetaMask provider."

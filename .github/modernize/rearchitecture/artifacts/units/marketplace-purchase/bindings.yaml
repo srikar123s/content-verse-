@@ -1,0 +1,21 @@
+unit: marketplace-purchase
+bindings:
+  - type: route-declaration
+    name: "Buy Content page"
+    source_loc: "project/src/components/home.tsx:19"
+    target: "BuyContent"
+    must_appear_in_target: true
+    notes: "Local page state mounts the marketplace."
+  - type: convention
+    name: "ETH to Wei conversion"
+    source_loc: "project/src/context/BlockchainContext.tsx:264"
+    target: "buyContent call"
+    must_appear_in_target: true
+    notes: "Convert ETH display values to contract Wei value."
+runtime_config:
+  - key: "window.ethereum"
+    source_loc: "project/src/components/BuyContent.tsx:62"
+    source: code
+    default_value: "undefined"
+    must_appear_in_target: true
+    notes: "Required for buyer account and owner comparison."

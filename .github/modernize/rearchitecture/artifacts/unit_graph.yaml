@@ -1,0 +1,84 @@
+units:
+  - name: wallet-connection
+    trigger: page
+    trigger_detail: "Initial `/` route and header Connect Wallet controls"
+    source_anchors:
+      - path: project/src/components/ConnectWallet.tsx
+        line: 9
+      - path: project/src/components/Header.tsx
+        line: 6
+    exported_signature:
+      - method: "Promise<void> BlockchainContext.connectWallet()"
+        source_loc: "project/src/context/BlockchainContext.tsx:59"
+        stability: frozen
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: BlockchainContext
+        used_fields: [account, connectWallet]
+  - name: content-registration
+    trigger: page
+    trigger_detail: "Register Content tab → Upload Content form"
+    source_anchors:
+      - path: project/src/components/UploadForm.tsx
+        line: 7
+    exported_signature:
+      - method: "Promise<string> BlockchainContext.uploadToIPFS(File)"
+        source_loc: "project/src/context/BlockchainContext.tsx:87"
+        stability: frozen
+      - method: "Promise<void> BlockchainContext.registerContent(string,string,string,string,string)"
+        source_loc: "project/src/context/BlockchainContext.tsx:111"
+        stability: frozen
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: BlockchainContext
+        used_fields: [uploadToIPFS, registerContent]
+  - name: ownership-verification
+    trigger: page
+    trigger_detail: "Register Content area → Verify Ownership tab"
+    source_anchors:
+      - path: project/src/components/VerifyContent.tsx
+        line: 6
+    exported_signature:
+      - method: "Promise<any> BlockchainContext.verifyContent(string)"
+        source_loc: "project/src/context/BlockchainContext.tsx:130"
+        stability: frozen
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: BlockchainContext
+        used_fields: [verifyContent]
+  - name: owned-content
+    trigger: page
+    trigger_detail: "Register Content area → My Content tab"
+    source_anchors:
+      - path: project/src/components/ContentList.tsx
+        line: 14
+    exported_signature:
+      - method: "Promise<any[]> BlockchainContext.getUserContent()"
+        source_loc: "project/src/context/BlockchainContext.tsx:160"
+        stability: frozen
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: BlockchainContext
+        used_fields: [getUserContent]
+  - name: marketplace-purchase
+    trigger: page
+    trigger_detail: "Buy Content page"
+    source_anchors:
+      - path: project/src/components/BuyContent.tsx
+        line: 17
+    exported_signature:
+      - method: "Promise<any[]> BlockchainContext.getAvailableContentForSale()"
+        source_loc: "project/src/context/BlockchainContext.tsx:205"
+        stability: frozen
+      - method: "Promise<void> BlockchainContext.buyContent(string,string)"
+        source_loc: "project/src/context/BlockchainContext.tsx:260"
+        stability: frozen
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: BlockchainContext
+        used_fields: [getAvailableContentForSale, buyContent]

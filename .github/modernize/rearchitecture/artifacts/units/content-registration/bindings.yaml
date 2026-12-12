@@ -1,0 +1,27 @@
+unit: content-registration
+bindings:
+  - type: route-declaration
+    name: "Upload Content tab"
+    source_loc: "project/src/components/home.tsx:54"
+    target: "UploadForm"
+    must_appear_in_target: true
+    notes: "Local tab state determines which feature component is mounted."
+  - type: convention
+    name: "react-dropzone 100MB and category accept rules"
+    source_loc: "project/src/components/UploadForm.tsx:39"
+    target: "file input"
+    must_appear_in_target: true
+    notes: "Preserve maximum size and category MIME restrictions."
+runtime_config:
+  - key: "CONTRACT_ADDRESS"
+    source_loc: "project/src/context/BlockchainContext.tsx:32"
+    source: code
+    default_value: "0xd3Ce8E9251A9D0DE46aFbACFAB26a5e39Cf65592"
+    must_appear_in_target: true
+    notes: "EVM contract address."
+  - key: "Pinata credentials"
+    source_loc: "project/src/context/BlockchainContext.tsx:35"
+    source: code
+    default_value: "browser-embedded"
+    must_appear_in_target: true
+    notes: "Existing secret values must not remain in target browser bundles."

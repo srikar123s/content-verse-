@@ -1,0 +1,33 @@
+unit: wallet-connection
+side_effects:
+  - source_loc: "project/src/context/BlockchainContext.tsx:68"
+    effect: "Requests MetaMask accounts and creates an ethers signer and contract instance."
+    must_preserve: true
+  - source_loc: "project/src/context/BlockchainContext.tsx:73"
+    effect: "Stores account and contract in React context."
+    must_preserve: true
+  - source_loc: "project/src/context/BlockchainContext.tsx:77"
+    effect: "Updates or clears the account when MetaMask account selection changes."
+    must_preserve: true
+branches:
+  - source_loc: "project/src/context/BlockchainContext.tsx:62"
+    condition: "Injected Ethereum provider or request method is missing"
+    behavior: "Shows an install-MetaMask toast and does not enable the connected view."
+    must_preserve: true
+  - source_loc: "project/src/App.tsx:26"
+    condition: "Wallet connection state becomes true"
+    behavior: "Replaces the wallet-connect page with the content page."
+    must_preserve: true
+error_paths:
+  - source_loc: "project/src/context/BlockchainContext.tsx:80"
+    trigger: "MetaMask account request or signer/contract initialization fails"
+    outcome: "Logs the error and shows a failed-to-connect toast"
+    contract: "No structured error response"
+    must_preserve: true
+concurrency:
+  model: event-loop
+  tx_boundary:
+    source_loc: "project/src/context/BlockchainContext.tsx:59"
+    scope: "No transaction; only provider/account and signer initialization."
+    isolation: "not applicable"
+    must_preserve: false

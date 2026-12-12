@@ -1,0 +1,42 @@
+unit: content-registration
+side_effects:
+  - source_loc: "project/src/context/BlockchainContext.tsx:87"
+    effect: "Uploads the selected file to Pinata IPFS."
+    must_preserve: true
+  - source_loc: "project/contracts/ContentOwnership.sol:24"
+    effect: "Registers content under its IPFS hash and adds it to owner and global lists."
+    must_preserve: true
+  - source_loc: "project/src/context/BlockchainContext.tsx:121"
+    effect: "Shows a successful registration toast after transaction confirmation."
+    must_preserve: true
+branches:
+  - source_loc: "project/src/components/UploadForm.tsx:50"
+    condition: "Category, file, or title is missing"
+    behavior: "Stops submission and shows the corresponding validation toast."
+    must_preserve: true
+  - source_loc: "project/src/components/UploadForm.tsx:62"
+    condition: "Sale flag is enabled with missing, nonnumeric, or nonpositive price"
+    behavior: "Stops submission and shows a valid-price toast."
+    must_preserve: true
+  - source_loc: "project/src/components/UploadForm.tsx:27"
+    condition: "Dropped file MIME type is not allowed for the selected category"
+    behavior: "Rejects the file and shows an invalid-file-type toast."
+    must_preserve: true
+error_paths:
+  - source_loc: "project/src/context/BlockchainContext.tsx:103"
+    trigger: "Pinata upload fails"
+    outcome: "Logs, shows failed-upload toast, and rethrows"
+    contract: "Promise rejects"
+    must_preserve: true
+  - source_loc: "project/src/context/BlockchainContext.tsx:124"
+    trigger: "Contract registration or wallet prerequisites fail"
+    outcome: "Logs and shows failed-registration toast"
+    contract: "Wallet-not-connected throws; registration catch swallows transaction error"
+    must_preserve: true
+concurrency:
+  model: async
+  tx_boundary:
+    source_loc: "project/src/context/BlockchainContext.tsx:119"
+    scope: "IPFS upload completes before contract transaction; contract registerContent state change awaits transaction receipt."
+    isolation: "EVM transaction atomicity"
+    must_preserve: true

@@ -1,0 +1,39 @@
+contracts:
+  - name: Pinata file upload
+    unit: content-registration
+    type: sdk
+    stability: frozen
+    source_loc: "project/src/context/BlockchainContext.tsx:87"
+    contract:
+      method: "POST"
+      path: "https://api.pinata.cloud/pinning/pinFileToIPFS"
+      request: "multipart/form-data file plus Pinata credential headers"
+      response: "{ IpfsHash: string }"
+      error: "Axios rejection; UI toast and thrown Error"
+      auth: "pinata_api_key and pinata_secret_api_key headers"
+    target_contract:
+      method: "POST"
+      notes: "Pinata multipart upload preserving IPFS CID response and failure toasts"
+    semantic_divergence: []
+  - name: ContentOwnership smart contract
+    unit: global
+    type: sdk
+    stability: frozen
+    source_loc: "project/contracts/ContentOwnership.sol:24"
+    contract:
+      method: "Ethereum contract calls"
+      path: "registered EVM contract"
+      request: "ABI inputs documented in the contract and context"
+      response: "transaction receipts or ABI return values"
+      error: "Solidity require failures and UI toast"
+      auth: "MetaMask transaction signing"
+    target_contract:
+      method: "ContentOwnership ABI compatibility"
+      notes: "Preserve ABI method names, argument types, return shapes, and require semantics."
+    semantic_divergence:
+      - field: price
+        issue: "Contract stores Wei; UI converts with ethers parseEther/formatEther."
+        source_loc: "project/src/context/BlockchainContext.tsx:118"
+      - field: timestamp
+        issue: "Contract stores Unix seconds; UI multiplies by 1000 for JavaScript Date."
+        source_loc: "project/src/context/BlockchainContext.tsx:185"

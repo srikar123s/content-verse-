@@ -1,0 +1,7 @@
+unit: content-registration
+commit: false
+candidate_splits:
+  - id: "project/src/components/UploadForm.tsx:46"
+    drivers: [concern_split, protocol_split]
+    rationale: "Form validation and file-selection concerns are distinct from Pinata transport and Ethereum registration."
+    source_slice: {file: "project/src/components/UploadForm.tsx", lines: [46, 84]}

@@ -1,0 +1,15 @@
+unit: owned-content
+bindings:
+  - type: route-declaration
+    name: "My Content tab"
+    source_loc: "project/src/components/home.tsx:54"
+    target: "ContentList"
+    must_appear_in_target: true
+    notes: "Local tab state mounts the owner inventory."
+runtime_config:
+  - key: "IPFS gateway"
+    source_loc: "project/src/context/BlockchainContext.tsx:180"
+    source: code
+    default_value: "https://ipfs.io/ipfs/"
+    must_appear_in_target: true
+    notes: "Used to HEAD files and render links."

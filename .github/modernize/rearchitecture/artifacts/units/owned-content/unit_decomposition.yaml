@@ -1,0 +1,7 @@
+unit: owned-content
+commit: false
+candidate_splits:
+  - id: "project/src/components/ContentList.tsx:40"
+    drivers: [concern_split]
+    rationale: "Category filtering and inventory presentation are separable from on-chain owner queries."
+    source_slice: {file: "project/src/components/ContentList.tsx", lines: [40, 41]}

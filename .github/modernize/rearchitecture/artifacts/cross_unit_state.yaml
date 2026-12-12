@@ -1,0 +1,29 @@
+flows:
+  - name: wallet-account-context
+    medium: framework-context
+    key: "BlockchainContext.account"
+    writer:
+      unit: wallet-connection
+      source_loc: "project/src/context/BlockchainContext.tsx:73"
+    reader:
+      unit: content-registration
+      source_loc: "project/src/context/BlockchainContext.tsx:112"
+    pairing: matched
+    must_preserve: true
+    must_confirm: null
+    verification_hint: "Verify registration and contract actions remain disabled or reject until the account and signer are set."
+    notes: "The React context stores the active account and ethers contract instance."
+  - name: wallet-account-multiunit
+    medium: framework-context
+    key: "BlockchainContext.account"
+    writer:
+      unit: wallet-connection
+      source_loc: "project/src/context/BlockchainContext.tsx:73"
+    reader:
+      unit: owned-content
+      source_loc: "project/src/context/BlockchainContext.tsx:160"
+    pairing: matched
+    must_preserve: true
+    must_confirm: null
+    verification_hint: "Switching MetaMask accounts must update owner content and enforce the new account."
+    notes: "Owner content depends on the current account; account changes update context state."

@@ -1,0 +1,7 @@
+unit: wallet-connection
+commit: false
+candidate_splits:
+  - id: "project/src/context/BlockchainContext.tsx:59"
+    drivers: [concern_split]
+    rationale: "Wallet provider setup is infrastructure concern separate from the UI connect action and account presentation."
+    source_slice: {file: "project/src/context/BlockchainContext.tsx", lines: [59, 81]}

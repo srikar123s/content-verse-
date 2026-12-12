@@ -1,0 +1,30 @@
+unit: ownership-verification
+side_effects:
+  - source_loc: "project/src/context/BlockchainContext.tsx:130"
+    effect: "Reads content metadata from the smart contract."
+    must_preserve: true
+  - source_loc: "project/src/components/VerifyContent.tsx:48"
+    effect: "Sets or clears displayed content information."
+    must_preserve: true
+branches:
+  - source_loc: "project/src/context/BlockchainContext.tsx:138"
+    condition: "Returned owner is the zero address"
+    behavior: "Returns null and triggers not-found UI."
+    must_preserve: true
+  - source_loc: "project/src/components/VerifyContent.tsx:71"
+    condition: "Hash input is blank"
+    behavior: "Shows enter-a-hash validation toast."
+    must_preserve: true
+error_paths:
+  - source_loc: "project/src/context/BlockchainContext.tsx:151"
+    trigger: "Contract read fails"
+    outcome: "Logs, shows verification toast, and returns null"
+    contract: "No structured error response"
+    must_preserve: true
+concurrency:
+  model: async
+  tx_boundary:
+    source_loc: "project/src/context/BlockchainContext.tsx:130"
+    scope: "Single read call; no transaction."
+    isolation: "not applicable"
+    must_preserve: false

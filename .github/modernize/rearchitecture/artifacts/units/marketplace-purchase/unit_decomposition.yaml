@@ -1,0 +1,7 @@
+unit: marketplace-purchase
+commit: false
+candidate_splits:
+  - id: "project/src/components/BuyContent.tsx:54"
+    drivers: [concern_split, execution_model_split]
+    rationale: "Marketplace loading/filtering is independent from buyer account checks and wallet transaction execution."
+    source_slice: {file: "project/src/components/BuyContent.tsx", lines: [54, 97]}

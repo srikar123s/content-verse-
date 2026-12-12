@@ -1,0 +1,30 @@
+unit: owned-content
+side_effects:
+  - source_loc: "project/src/context/BlockchainContext.tsx:160"
+    effect: "Reads owner content hashes and metadata from the contract."
+    must_preserve: true
+  - source_loc: "project/src/context/BlockchainContext.tsx:179"
+    effect: "Issues a HEAD request to determine the IPFS file MIME type."
+    must_preserve: true
+branches:
+  - source_loc: "project/src/context/BlockchainContext.tsx:171"
+    condition: "Owner has no registered content"
+    behavior: "Shows an informational toast and returns an empty array."
+    must_preserve: true
+  - source_loc: "project/src/components/ContentList.tsx:40"
+    condition: "Selected category is All or a named category"
+    behavior: "Uses all content or filters the rendered list."
+    must_preserve: true
+error_paths:
+  - source_loc: "project/src/context/BlockchainContext.tsx:199"
+    trigger: "Wallet or contract query fails"
+    outcome: "Logs, shows failed-retrieval toast, and rethrows"
+    contract: "Promise rejects"
+    must_preserve: true
+concurrency:
+  model: async
+  tx_boundary:
+    source_loc: "project/src/context/BlockchainContext.tsx:182"
+    scope: "Parallel metadata reads and IPFS HEAD requests for each hash."
+    isolation: "not applicable"
+    must_preserve: false

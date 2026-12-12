@@ -1,0 +1,31 @@
+modules:
+  - name: BlockchainContext
+    kind: store
+    source_loc: "project/src/context/BlockchainContext.tsx:49"
+    used_by_units:
+      - wallet-connection
+      - content-registration
+      - ownership-verification
+      - owned-content
+      - marketplace-purchase
+    fields:
+      - name: account
+        type: "string | null"
+      - name: connectWallet
+        type: "() => Promise<void>"
+      - name: uploadToIPFS
+        type: "(file: File) => Promise<string>"
+      - name: registerContent
+        type: "(hash:string,title:string,description:string,category:string,price:string) => Promise<void>"
+      - name: verifyContent
+        type: "(hash:string) => Promise<any>"
+      - name: getUserContent
+        type: "() => Promise<any[]>"
+      - name: getAvailableContentForSale
+        type: "() => Promise<any[]>"
+      - name: buyContent
+        type: "(contentHash:string,priceInWei:string) => Promise<void>"
+    god_class: true
+    split_candidate: true
+    migration_strategy: split
+    notes: "Combines wallet state, ethers contract calls, Pinata upload, and marketplace queries."

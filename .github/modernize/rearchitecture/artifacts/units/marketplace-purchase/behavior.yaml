@@ -1,0 +1,34 @@
+unit: marketplace-purchase
+side_effects:
+  - source_loc: "project/contracts/ContentOwnership.sol:125"
+    effect: "Transfers ownership, sets price to zero, updates owner lists, and sends sale funds."
+    must_preserve: true
+  - source_loc: "project/src/context/BlockchainContext.tsx:269"
+    effect: "Shows a purchase-success toast after transaction confirmation."
+    must_preserve: true
+branches:
+  - source_loc: "project/src/components/BuyContent.tsx:57"
+    condition: "Selected item has no price"
+    behavior: "Alerts price is undefined and stops."
+    must_preserve: true
+  - source_loc: "project/src/components/BuyContent.tsx:70"
+    condition: "Buyer address equals the current owner"
+    behavior: "Alerts that self-purchase is prohibited and stops."
+    must_preserve: true
+  - source_loc: "project/contracts/ContentOwnership.sol:126"
+    condition: "Content missing, not for sale, seller buying, or payment below price"
+    behavior: "Reverts with the corresponding Solidity require message."
+    must_preserve: true
+error_paths:
+  - source_loc: "project/src/context/BlockchainContext.tsx:271"
+    trigger: "MetaMask or contract purchase transaction fails"
+    outcome: "Logs and shows failed transaction toast"
+    contract: "Transaction promise rejects"
+    must_preserve: true
+concurrency:
+  model: async
+  tx_boundary:
+    source_loc: "project/contracts/ContentOwnership.sol:125"
+    scope: "Ownership, price, owner lists, payment transfer, and events are one EVM transaction."
+    isolation: "EVM transaction atomicity"
+    must_preserve: true

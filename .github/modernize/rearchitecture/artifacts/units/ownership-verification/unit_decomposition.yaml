@@ -1,0 +1,7 @@
+unit: ownership-verification
+commit: false
+candidate_splits:
+  - id: "project/src/components/VerifyContent.tsx:12"
+    drivers: [protocol_split]
+    rationale: "IPFS preview rendering is a separate output protocol concern from contract ownership lookup."
+    source_slice: {file: "project/src/components/VerifyContent.tsx", lines: [12, 33]}
