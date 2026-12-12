@@ -146,7 +146,19 @@ The application runs as an interactive browser application.
 - **My Content tab:** Owned-content cards and category filters
 - **Marketplace tab:** Available-content cards and purchase controls
 
-No hosted demo or committed screenshots are currently included. Screenshot assets can be added under a `docs/screenshots/` directory after stable UI screenshots are captured.
+No hosted demo is currently available. The screenshots below show the wallet connection, content verification, and registered-content screens.
+
+### Wallet connection
+
+![ContentVerse wallet connection screen](<Screenshot 2026-12-12 132140.png>)
+
+### Content verification
+
+![ContentVerse content verification screen](<Screenshot 2026-12-12 150654.png>)
+
+### My registered content
+
+![ContentVerse registered content screen](<Screenshot 2026-12-12 150628.png>)
 
 ## 6. System Architecture
 
