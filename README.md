@@ -4,6 +4,8 @@ ContentVerse is a decentralized digital content ownership platform built with Re
 
 **Project type:** Blockchain DApp | React | TypeScript | Solidity | IPFS
 
+**Live demo:** [https://content-verse-orcin.vercel.app/](https://content-verse-orcin.vercel.app/)
+
 ![React](https://img.shields.io/badge/React-18.3.1-61DAFB?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.5.3-3178C6?logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-5.4.15-646CFF?logo=vite&logoColor=white)
@@ -146,7 +148,9 @@ The application runs as an interactive browser application.
 - **My Content tab:** Owned-content cards and category filters
 - **Marketplace tab:** Available-content cards and purchase controls
 
-No hosted demo is currently available. The screenshots below show the wallet connection, content verification, and registered-content screens.
+**Live demo:** [https://content-verse-orcin.vercel.app/](https://content-verse-orcin.vercel.app/)
+
+The screenshots below show the wallet connection, content verification, and registered-content screens.
 
 ### Wallet connection
 
